@@ -74,8 +74,8 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#f7f2ea",
-  colorScheme: "light",
+  themeColor: "#1a120f",
+  colorScheme: "dark light",
 };
 
 const personJsonLd = {

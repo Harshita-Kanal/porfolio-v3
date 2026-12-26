@@ -6,8 +6,9 @@ import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/motion";
 
+// Dark is the default. Light is used only once a visitor has picked it with the toggle.
 export function ThemeInitScript() {
-    const code = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})();`;
+    const code = `(function(){try{if(localStorage.getItem("theme")!=="light"){document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`;
     return <script dangerouslySetInnerHTML={{ __html: code }} />;
 }
 
