@@ -5,9 +5,9 @@ export const RESUME_DATA = {
   location: "Bangalore, IN",
   locationLink: "https://www.google.com/maps/place/Bangalore",
   about:
-    "Senior Software Engineer focused on building products with extra attention to detail",
+    "Lead Engineer focused on building products with extra attention to detail",
   summary:
-    "Senior Software Engineer at HackerRank, built AI-powered products from scratch. I love building beautiful interfaces, AI-first experiences and ensuring high-quality engineering practices.",
+    "Lead Engineer at HackerRank, built AI-powered products from scratch. I love building beautiful interfaces, AI-first experiences and ensuring high-quality engineering practices.",
   avatarUrl: "",
   personalWebsiteUrl: "https://harshitakanal.com",
   contact: {
@@ -50,9 +50,18 @@ export const RESUME_DATA = {
       company: "HackerRank",
       link: "https://hackerrank.com",
       badges: [],
-      title: "Senior Software Engineer",
-      start: "Feb 2025",
+      title: "Lead Engineer",
+      start: "",
       end: "Present",
+      description: "Working on AI-first interfaces for hiring.",
+    },
+    {
+      company: "HackerRank",
+      link: "https://hackerrank.com",
+      badges: [],
+      title: "Senior Software Engineer",
+      start: "From Feb 2025",
+      end: "",
       description:
         "Owned and Developed from scratch, a new product line - AI Interviews in React, Next.js and Nest.js. Built real-time voice agents using WebRTC. Migrated a legacy repository to Typescript from Flow types (1500+ files).",
     },
@@ -148,10 +157,27 @@ export const RESUME_DATA = {
   ],
   talks: [
     {
+      title: "Running MCP Servers in Production",
+      conference: "AI Dev Circle Meetup",
+      date: "Dec 2026",
+      link: "https://x.com/PriteshKiri/status/2128129840889118995",
+      linkLabel: "View post",
+      slides: "",
+    },
+    {
+      title: "Beyond ARIA",
+      conference: "React India",
+      date: "Oct 2026",
+      link: "https://www.youtube.com/live/dK_H_tjr3Qc",
+      linkLabel: "Watch",
+      slides: "",
+    },
+    {
       title: "Improving Navigation Performance in Webapps",
       conference: "ReactPlay Meetup",
       date: "June 2025",
       link: "https://x.com/ReactPlayIO/status/1933843442754613311",
+      linkLabel: "Watch",
       slides: "https://performace-talk-reactplay.vercel.app/",
     },
     {
@@ -159,6 +185,7 @@ export const RESUME_DATA = {
       conference: "FOSS United Meetup",
       date: "May 2023",
       link: "https://x.com/MumbaiFOSS/status/1661361301640323072",
+      linkLabel: "Watch",
       slides: "https://docs.google.com/presentation/d/1h10tA5qvmlXienbExZwmu_mt8nUekyRwRlxpEI3oP2g/edit?usp=sharing&pli=1&authuser=0"
     },
   ],

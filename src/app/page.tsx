@@ -1,12 +1,14 @@
 
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { Reveal, Bloom, Parallax } from "@/components/ui/reveal";
+import { Reveal, Bloom } from "@/components/ui/reveal";
 import { CornerGarland } from "@/components/ui/garland";
+import { ChapterVine } from "@/components/ui/chapter-vine";
+import { HeroName } from "@/components/ui/hero-name";
+import { TiltLink } from "@/components/ui/tilt-link";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { ContactForm } from "@/components/contact-form";
 import { RESUME_DATA } from "@/data/resume-data";
-import Link from "next/link";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const chapterColors = ["oklch(84% 0.06 20)", "oklch(84% 0.06 300)", "oklch(84% 0.06 85)"];
@@ -30,7 +32,7 @@ export default function Home() {
             {/* HERO */}
             <Reveal style={{ position: "relative", zIndex: 1, padding: "70px var(--page-pad) 110px", maxWidth: 1040, margin: "0 auto", textAlign: "center" }}>
                 <div style={{ fontFamily: "var(--font-cormorant), serif", fontStyle: "italic", fontSize: 17, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--ink-60-20)", marginBottom: 22 }}>A Prologue</div>
-                <h1 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500, fontSize: 92, lineHeight: 1.02, margin: "0 0 28px", letterSpacing: "-0.01em" }}>{RESUME_DATA.name}</h1>
+                <HeroName name={RESUME_DATA.name} style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500, fontSize: 92, lineHeight: 1.02, margin: "0 0 28px", letterSpacing: "-0.01em" }} />
                 <p style={{ fontSize: 19, lineHeight: 1.7, color: "var(--ink-38-40)", maxWidth: 660, margin: "0 auto 40px", fontWeight: 300 }}>
                     {RESUME_DATA.summary}
                 </p>
@@ -73,34 +75,36 @@ export default function Home() {
                     <h2 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500, fontSize: 44, margin: 0 }}>Experience</h2>
                 </div>
 
-                {RESUME_DATA.work.map((role, index) => (
-                    <div key={role.company + role.start + role.title}>
-                        <Reveal style={{ display: "grid", gridTemplateColumns: "clamp(44px, 12vw, 90px) 1fr", gap: "8px 28px", marginBottom: 8 }}>
-                            <div style={{ fontFamily: "var(--font-cormorant), serif", fontStyle: "italic", fontSize: "clamp(28px, 7vw, 46px)", color: chapterColors[index % chapterColors.length], textAlign: "right", lineHeight: 1 }}>
-                                {ROMAN[index] ?? index + 1}
-                            </div>
-                            <div className="chapter-content">
-                                <div style={{ fontSize: 13, letterSpacing: "0.05em", color: "var(--ink-55-40)", textTransform: "uppercase", marginBottom: 6 }}>{role.start} — {role.end}</div>
-                                <h3 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600, fontSize: 26, margin: "0 0 4px" }}>{role.title}</h3>
-                                <div style={{ fontSize: 14.5, color: "var(--ink-50-40)", marginBottom: 10 }}>{role.company}</div>
-                                <p style={{ fontSize: 16, lineHeight: 1.65, color: "var(--ink-35-40)", fontWeight: 300, margin: 0 }}>{role.description}</p>
-                            </div>
-                        </Reveal>
+                <ChapterVine>
+                    {RESUME_DATA.work.map((role, index) => (
+                        <div key={role.company + role.start + role.title}>
+                            <Reveal style={{ display: "grid", gridTemplateColumns: "clamp(44px, 12vw, 90px) 1fr", gap: "8px 28px", marginBottom: 8 }}>
+                                <div style={{ fontFamily: "var(--font-cormorant), serif", fontStyle: "italic", fontSize: "clamp(28px, 7vw, 46px)", color: chapterColors[index % chapterColors.length], textAlign: "right", lineHeight: 1 }}>
+                                    {ROMAN[index] ?? index + 1}
+                                </div>
+                                <div className="chapter-content">
+                                    <div style={{ fontSize: 13, letterSpacing: "0.05em", color: "var(--ink-55-40)", textTransform: "uppercase", marginBottom: 6 }}>{[role.start, role.end].filter(Boolean).join(" — ")}</div>
+                                    <h3 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600, fontSize: 26, margin: "0 0 4px" }}>{role.title}</h3>
+                                    <div style={{ fontSize: 14.5, color: "var(--ink-50-40)", marginBottom: 10 }}>{role.company}</div>
+                                    <p style={{ fontSize: 16, lineHeight: 1.65, color: "var(--ink-35-40)", fontWeight: 300, margin: 0 }}>{role.description}</p>
+                                </div>
+                            </Reveal>
 
-                        {index < RESUME_DATA.work.length - 1 && (
-                            <Bloom
-                                initialTransform={`scale(0.5) rotate(${dividerFills[index % dividerFills.length].down ? -8 : 8}deg)`}
-                                duration="0.7s"
-                                style={{ display: "flex", justifyContent: "center", margin: "26px 0" }}
-                            >
-                                <svg data-sprig width="104" height="33" viewBox="0 0 90 30" fill="none">
-                                    <path d={dividerFills[index % dividerFills.length].down ? "M4 15 Q45 2 86 15" : "M4 15 Q45 26 86 15"} stroke="oklch(65% 0.06 45)" strokeWidth="1.5" />
-                                    <circle cx="45" cy={dividerFills[index % dividerFills.length].down ? 8 : 21} r="3.5" fill={dividerFills[index % dividerFills.length].fill} />
-                                </svg>
-                            </Bloom>
-                        )}
-                    </div>
-                ))}
+                            {index < RESUME_DATA.work.length - 1 && (
+                                <Bloom
+                                    initialTransform={`scale(0.5) rotate(${dividerFills[index % dividerFills.length].down ? -8 : 8}deg)`}
+                                    duration="0.7s"
+                                    style={{ display: "flex", justifyContent: "center", margin: "26px 0" }}
+                                >
+                                    <svg data-sprig width="104" height="33" viewBox="0 0 90 30" fill="none">
+                                        <path d={dividerFills[index % dividerFills.length].down ? "M4 15 Q45 2 86 15" : "M4 15 Q45 26 86 15"} stroke="oklch(65% 0.06 45)" strokeWidth="1.5" />
+                                        <circle cx="45" cy={dividerFills[index % dividerFills.length].down ? 8 : 21} r="3.5" fill={dividerFills[index % dividerFills.length].fill} />
+                                    </svg>
+                                </Bloom>
+                            )}
+                        </div>
+                    ))}
+                </ChapterVine>
             </section>
 
             {/* divider sprig */}
@@ -120,14 +124,14 @@ export default function Home() {
                     <h2 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500, fontSize: 44, margin: 0 }}>Words &amp; Talks</h2>
                 </div>
                 <div style={{ display: "flex", gap: 28, flexWrap: "wrap", justifyContent: "center" }}>
-                    <Link href="/talks" className="card-link" style={{ flex: 1, minWidth: 280, maxWidth: 380, textDecoration: "none", color: "inherit", background: "var(--tint-a)", border: "1px solid var(--tint-a-border)", borderRadius: 4, padding: "44px 36px", textAlign: "center", display: "block" }}>
+                    <TiltLink href="/talks" style={{ flex: 1, minWidth: 280, maxWidth: 380, textDecoration: "none", color: "inherit", background: "var(--tint-a)", border: "1px solid var(--tint-a-border)", borderRadius: 4, padding: "44px 36px", textAlign: "center", display: "block" }}>
                         <h3 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600, fontSize: 26, margin: "0 0 10px" }}>Talks</h3>
                         <p style={{ fontSize: 15, color: "var(--ink-45-40)", margin: 0, fontWeight: 300 }}>Conversations and stages, on engineering and building well.</p>
-                    </Link>
-                    <Link href="/blog" className="card-link" style={{ flex: 1, minWidth: 280, maxWidth: 380, textDecoration: "none", color: "inherit", background: "var(--tint-b)", border: "1px solid var(--tint-b-border)", borderRadius: 4, padding: "44px 36px", textAlign: "center", display: "block" }}>
+                    </TiltLink>
+                    <TiltLink href="/blog" style={{ flex: 1, minWidth: 280, maxWidth: 380, textDecoration: "none", color: "inherit", background: "var(--tint-b)", border: "1px solid var(--tint-b-border)", borderRadius: 4, padding: "44px 36px", textAlign: "center", display: "block" }}>
                         <h3 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600, fontSize: 26, margin: "0 0 10px" }}>Blog</h3>
                         <p style={{ fontSize: 15, color: "var(--ink-45-40)", margin: 0, fontWeight: 300 }}>Notes on craft, AI-first products, and the details in between.</p>
-                    </Link>
+                    </TiltLink>
                 </div>
             </Reveal>
 

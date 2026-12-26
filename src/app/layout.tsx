@@ -18,9 +18,9 @@ const outfit = Outfit({
 
 const SITE_URL = "https://harshitakanal.com";
 const SITE_NAME = "Harshita Kanal";
-const SITE_TITLE = "Harshita Kanal | Senior Software Engineer & AI Engineer";
+const SITE_TITLE = "Harshita Kanal | Lead Engineer & AI Engineer";
 const SITE_DESCRIPTION =
-  "Portfolio of Harshita Kanal, a Senior Software Engineer at HackerRank based in Bangalore, building AI-powered products with extra attention to detail and design.";
+  "Portfolio of Harshita Kanal, a Lead Engineer at HackerRank based in Bangalore, building AI-powered products with extra attention to detail and design.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,7 +31,7 @@ export const metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     "Harshita Kanal",
-    "Senior Software Engineer",
+    "Lead Engineer",
     "AI Engineer",
     "React",
     "Next.js",
@@ -82,7 +82,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: RESUME_DATA.name,
-  jobTitle: "Senior Software Engineer",
+  jobTitle: "Lead Engineer",
   description: RESUME_DATA.about,
   url: SITE_URL,
   email: `mailto:${RESUME_DATA.contact.email}`,

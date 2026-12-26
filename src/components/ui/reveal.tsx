@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 function useInView() {
     const ref = useRef<HTMLDivElement>(null);
@@ -46,6 +47,7 @@ export function Reveal({
     return (
         <div
             ref={ref}
+            data-reveal
             className={className}
             style={{
                 opacity: revealed ? 1 : 0,
@@ -118,7 +120,7 @@ export function Parallax({
 
     useEffect(() => {
         const el = ref.current;
-        if (!el) return;
+        if (!el || prefersReducedMotion()) return;
         let mx = 0;
         let my = 0;
         let ticking = false;
