@@ -53,8 +53,7 @@ export const RESUME_DATA = {
       title: "Lead Engineer",
       start: "Sep 2026",
       end: "Present",
-      description:
-        "Leading a team of 5 engineers on Chakra, HackerRank's AI Interviews product, which I built from scratch in React, Next.js and Nest.js. Built its real-time voice agents using WebRTC, and the HackerRank desktop app in Electron.",
+      description: "Building and leading Chakra, HackerRank's AI interviewer product.",
     },
     {
       company: "HackerRank",
