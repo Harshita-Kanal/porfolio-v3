@@ -168,7 +168,7 @@ export const RESUME_DATA = {
       title: "Beyond ARIA",
       conference: "React India",
       date: "Oct 2026",
-      link: "https://www.youtube.com/live/dK_H_tjr3Qc",
+      link: "https://youtu.be/dK_H_tjr3Qc?t=8726",
       linkLabel: "Watch",
       slides: "",
     },
