@@ -51,19 +51,20 @@ export const RESUME_DATA = {
       link: "https://hackerrank.com",
       badges: [],
       title: "Lead Engineer",
-      start: "",
+      start: "Sep 2026",
       end: "Present",
-      description: "Working on AI-first interfaces for hiring.",
+      description:
+        "Leading a team of 5 engineers on Chakra, HackerRank's AI Interviews product, which I built from scratch in React, Next.js and Nest.js. Built its real-time voice agents using WebRTC, and the HackerRank desktop app in Electron.",
     },
     {
       company: "HackerRank",
       link: "https://hackerrank.com",
       badges: [],
       title: "Senior Software Engineer",
-      start: "From Feb 2025",
-      end: "",
+      start: "Feb 2025",
+      end: "Aug 2026",
       description:
-        "Owned and Developed from scratch, a new product line - AI Interviews in React, Next.js and Nest.js. Built real-time voice agents using WebRTC. Migrated a legacy repository to Typescript from Flow types (1500+ files).",
+        "Led web accessibility work towards WCAG AA, and moved three applications to a new design system built on Radix UI and Tailwind CSS. Built an AI-assisted pipeline for test migrations, and cut build times by more than 50% by moving from Webpack to Rspack.",
     },
     {
       company: "HackerRank",

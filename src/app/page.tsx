@@ -83,7 +83,7 @@ export default function Home() {
                                     {ROMAN[index] ?? index + 1}
                                 </div>
                                 <div className="chapter-content">
-                                    <div style={{ fontSize: 13, letterSpacing: "0.05em", color: "var(--ink-55-40)", textTransform: "uppercase", marginBottom: 6 }}>{[role.start, role.end].filter(Boolean).join(" — ")}</div>
+                                    <div style={{ fontSize: 13, letterSpacing: "0.05em", color: "var(--ink-55-40)", textTransform: "uppercase", marginBottom: 6 }}>{role.start} — {role.end}</div>
                                     <h3 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600, fontSize: 26, margin: "0 0 4px" }}>{role.title}</h3>
                                     <div style={{ fontSize: 14.5, color: "var(--ink-50-40)", marginBottom: 10 }}>{role.company}</div>
                                     <p style={{ fontSize: 16, lineHeight: 1.65, color: "var(--ink-35-40)", fontWeight: 300, margin: 0 }}>{role.description}</p>
