@@ -63,7 +63,7 @@ export const RESUME_DATA = {
       start: "Feb 2025",
       end: "Aug 2026",
       description:
-        "Led web accessibility work towards WCAG AA, and moved three applications to a new design system built on Radix UI and Tailwind CSS. Built an AI-assisted pipeline for test migrations, and cut build times by more than 50% by moving from Webpack to Rspack.",
+        "Owned and Developed from scratch, a new product line - AI Interviews in React, Next.js and Nest.js. Built real-time voice agents using WebRTC. Migrated a legacy repository to Typescript from Flow types (1500+ files).",
     },
     {
       company: "HackerRank",
