@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { scatterPetals } from "@/lib/motion";
 
 export function CopyEmailButton({ email }: { email: string }) {
     const [copied, setCopied] = useState(false);
 
-    async function handleCopy() {
+    async function handleCopy(e: React.MouseEvent<HTMLButtonElement>) {
+        const box = e.currentTarget.getBoundingClientRect();
         await navigator.clipboard.writeText(email);
         setCopied(true);
+        scatterPetals(box.left + box.width / 2, box.top + box.height / 2);
         setTimeout(() => setCopied(false), 2000);
     }
 
