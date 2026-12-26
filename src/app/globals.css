@@ -360,23 +360,6 @@ svg[data-sprig] {
   }
 }
 
-/* Hero name: letters settle in on load (transform), then lift with cursor
-   proximity (translate/rotate driven by --near, set in hero-name.tsx). */
-.hero-letter {
-  --near: 0;
-  display: inline-block;
-  animation: letter-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  translate: 0 calc(var(--near) * -12px);
-  rotate: calc(var(--near) * -4deg);
-  color: color-mix(in oklch, var(--foreground), var(--letter-accent) calc(var(--near) * 100%));
-  transition: translate 0.25s ease-out, rotate 0.25s ease-out, color 0.25s ease-out;
-}
-:root { --letter-accent: oklch(58% 0.11 20); }
-.dark { --letter-accent: oklch(85% 0.16 95); }
-@keyframes letter-settle {
-  from { opacity: 0; transform: translateY(0.45em) rotate(9deg); filter: blur(6px); }
-}
-
 /* Vine in the gutter between chapter numeral and text (28px column gap). */
 .chapter-vine {
   position: absolute;
@@ -444,7 +427,6 @@ svg[data-sprig] {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-letter { animation: none; }
   .vine-node { transition: none; }
   .tilt-card, .tilt-card:hover, .card-link:hover, .chapter-content:hover { transform: none; }
   [data-reveal], [data-reveal-bloom] { transform: none !important; transition: none !important; }

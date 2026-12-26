@@ -4,7 +4,6 @@ import { Header } from "@/components/header";
 import { Reveal, Bloom } from "@/components/ui/reveal";
 import { CornerGarland } from "@/components/ui/garland";
 import { ChapterVine } from "@/components/ui/chapter-vine";
-import { HeroName } from "@/components/ui/hero-name";
 import { TiltLink } from "@/components/ui/tilt-link";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { ContactForm } from "@/components/contact-form";
@@ -32,7 +31,7 @@ export default function Home() {
             {/* HERO */}
             <Reveal style={{ position: "relative", zIndex: 1, padding: "70px var(--page-pad) 110px", maxWidth: 1040, margin: "0 auto", textAlign: "center" }}>
                 <div style={{ fontFamily: "var(--font-cormorant), serif", fontStyle: "italic", fontSize: 17, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--ink-60-20)", marginBottom: 22 }}>A Prologue</div>
-                <HeroName name={RESUME_DATA.name} style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500, fontSize: 92, lineHeight: 1.02, margin: "0 0 28px", letterSpacing: "-0.01em" }} />
+                <h1 style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 500, fontSize: 92, lineHeight: 1.02, margin: "0 0 28px", letterSpacing: "-0.01em" }}>{RESUME_DATA.name}</h1>
                 <p style={{ fontSize: 19, lineHeight: 1.7, color: "var(--ink-38-40)", maxWidth: 660, margin: "0 auto 40px", fontWeight: 300 }}>
                     {RESUME_DATA.summary}
                 </p>
